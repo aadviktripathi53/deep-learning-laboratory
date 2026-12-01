@@ -1,4 +1,3 @@
-# Program 1: Basic Neuron and Activation Functions
 import numpy as np
 import matplotlib.pyplot as plt
 
