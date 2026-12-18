@@ -5,26 +5,147 @@
 
 ## Programs
 
-1. Basic Neuron and Activation Functions
-2. Perceptron Learning Algorithm
-3. Multilayer Perceptron and Backpropagation
-4. Gradient Descent and Stochastic Gradient Descent
-5. Dropout, Gradient Clipping and Early Stopping
-6. Adversarial Training and Tangent Propagation
-7. Convolutional Neural Network for MNIST
-8. RNN for Sentiment Analysis
-9. GRU for Stock Price Prediction
-10. LSTM for Stock Market Prediction
+| No. | Program | File |
+|---|---|---|
+| 7 | Hugging Face Hub, NumPy Convolution and Max-Pooling, and Basic CNN for CIFAR-10 | [`cnn_cifar10_huggingface.py`](cnn_cifar10_huggingface.py) |
+| 8 | Residual Connections, Transfer Learning, Feature Maps and Grad-CAM on CIFAR-10 | [`residual_cnn_transfer_gradcam.py`](residual_cnn_transfer_gradcam.py) |
+| 11 | AG News Multi-Kernel 1D CNN, Mean-Pooling Baseline and Character-Word Fusion | [`ag_news_multikernel_cnn.py`](ag_news_multikernel_cnn.py) |
+| 12 | NumPy Vanilla RNN, BPTT, Numerical Gradient Check and Hidden States | [`numpy_rnn_bptt_mfcc.py`](numpy_rnn_bptt_mfcc.py) |
+
+All outputs below were produced by running each program as it is, on CPU. Output images are in [`outputs/`](outputs).
+
+---
+
+## Program 7: Hugging Face Hub, NumPy Convolution and Max-Pooling, and Basic CNN for CIFAR-10
+
+**File:** [`cnn_cifar10_huggingface.py`](cnn_cifar10_huggingface.py)
+
+```bash
+pip install numpy matplotlib torch datasets huggingface_hub pillow
+python cnn_cifar10_huggingface.py
+```
+
+### Output
+
+**Console output (part 1 of 2)**
+
+![Program 7 console output, part 1](outputs/program_07/01_console_output_part1.png)
+
+**Console output (part 2 of 2)**
+
+![Program 7 console output, part 2](outputs/program_07/02_console_output_part2.png)
+
+**Convolution and max-pooling with NumPy**
+
+![NumPy convolution and max-pooling](outputs/program_07/03_numpy_convolution_maxpooling.png)
+
+**Effect of kernel size, stride and padding**
+
+![Kernel size, stride and padding](outputs/program_07/04_kernel_stride_padding.png)
+
+**Training and validation curves**
+
+![CNN training curves](outputs/program_07/05_training_curves.png)
+
+**Predictions on test images**
+
+![CNN test predictions](outputs/program_07/06_test_predictions.png)
+
+---
+
+## Program 8: Residual Connections, Transfer Learning, Feature Maps and Grad-CAM on CIFAR-10
+
+**File:** [`residual_cnn_transfer_gradcam.py`](residual_cnn_transfer_gradcam.py)
+
+```bash
+pip install numpy matplotlib torch torchvision datasets pillow
+python residual_cnn_transfer_gradcam.py
+```
+
+### Output
+
+**Console output**
+
+![Program 8 console output](outputs/program_08/01_console_output.png)
+
+**Data augmentation**
+
+![Data augmentation](outputs/program_08/02_data_augmentation.png)
+
+**Plain CNN vs residual CNN**
+
+![Plain vs residual CNN](outputs/program_08/03_plain_vs_residual_cnn.png)
+
+**Frozen vs fine-tuned MobileNetV2**
+
+![Frozen vs fine-tuned MobileNetV2](outputs/program_08/04_frozen_vs_finetuned_mobilenetv2.png)
+
+**Residual CNN feature maps**
+
+![Residual CNN feature maps](outputs/program_08/05_residual_cnn_feature_maps.png)
+
+**Grad-CAM explanations**
+
+![Grad-CAM](outputs/program_08/06_grad_cam.png)
+
+---
+
+## Program 11: AG News Multi-Kernel 1D CNN, Mean-Pooling Baseline and Character-Word Fusion
+
+**File:** [`ag_news_multikernel_cnn.py`](ag_news_multikernel_cnn.py)
+
+```bash
+pip install tensorflow tensorflow-datasets matplotlib
+python ag_news_multikernel_cnn.py
+```
+
+### Output
+
+**Console output**
+
+![Program 11 console output](outputs/program_11/01_console_output.png)
+
+**Ablation study (test accuracy)**
+
+![AG News ablation study](outputs/program_11/02_ablation_study.png)
+
+**Validation accuracy per epoch**
+
+![AG News accuracy curves](outputs/program_11/03_accuracy_curves.png)
+
+---
+
+## Program 12: NumPy Vanilla RNN, BPTT, Numerical Gradient Check and Hidden States
+
+**File:** [`numpy_rnn_bptt_mfcc.py`](numpy_rnn_bptt_mfcc.py)
+
+```bash
+pip install numpy matplotlib
+python numpy_rnn_bptt_mfcc.py
+# Optional, with prepared MFCC features of spoken digits:
+python numpy_rnn_bptt_mfcc.py --mfcc_npz prepared_mfcc.npz
+```
+
+### Output
+
+**Console output**
+
+![Program 12 console output](outputs/program_12/01_console_output.png)
+
+**RNN hidden-state evolution**
+
+![RNN hidden-state evolution](outputs/program_12/02_rnn_hidden_state_evolution.png)
+
+---
 
 ## Technologies Used
 
 - Python
 - NumPy
-- Pandas
 - Matplotlib
-- Scikit-learn
-- TensorFlow
-- yfinance
+- PyTorch and torchvision
+- Hugging Face `datasets` and `huggingface_hub`
+- TensorFlow, Keras and TensorFlow Datasets
 
 ## Author
 
